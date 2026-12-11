@@ -9,6 +9,8 @@ type ProductFiltersProps = {
     isSelected: boolean,
   ) => void;
   onMaxPriceChange: (price: number) => void;
+  onClose: () => void;
+  onPriceChangeComplete: () => void;
 };
 
 export function ProductFilters({
@@ -16,18 +18,29 @@ export function ProductFilters({
   selectedCategories,
   onCategoryChange,
   onMaxPriceChange,
+  onClose,
+  onPriceChangeComplete,
 }: ProductFiltersProps) {
   return (
     <aside
       aria-labelledby="product-filters-heading"
       className="h-fit rounded-lg border border-slate-200 bg-white p-5"
     >
-      <h2
-        id="product-filters-heading"
-        className="text-lg font-semibold tracking-tight text-slate-900"
-      >
-        Filters
-      </h2>
+      <div className="flex items-center justify-between gap-4">
+        <h2
+          id="product-filters-heading"
+          className="text-lg font-semibold tracking-tight text-slate-900"
+        >
+          Filters
+        </h2>
+        <button
+          type="button"
+          onClick={onClose}
+          className="mobile-filter-close rounded-md px-2 py-1 text-sm font-medium text-blue-800 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        >
+          Done
+        </button>
+      </div>
 
       <fieldset className="mt-5">
         <legend className="text-sm font-semibold text-slate-800">
@@ -68,6 +81,10 @@ export function ProductFilters({
           value={maxPrice}
           aria-valuetext={`Up to $${maxPrice}`}
           onChange={(event) => onMaxPriceChange(Number(event.currentTarget.value))}
+          onPointerUp={onPriceChangeComplete}
+          onKeyUp={(event) => {
+            if (event.key === "Enter") onPriceChangeComplete();
+          }}
           className="mt-4 w-full accent-blue-700"
         />
         <div className="mt-1 flex justify-between text-xs text-slate-500">

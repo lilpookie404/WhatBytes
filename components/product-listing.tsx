@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ProductFilters } from "@/components/product-filters";
 import { ProductGrid } from "@/components/product-grid";
 import { products, type Product } from "@/lib/products";
@@ -39,6 +39,9 @@ export function ProductListing({
   initialFilters: ProductFilterState;
 }) {
   const [filters, setFilters] = useState(initialFilters);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const filterToggleRef = useRef<HTMLButtonElement>(null);
+  const filterPanelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handlePopState() {
@@ -48,6 +51,49 @@ export function ProductListing({
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
+
+  useEffect(() => {
+    const desktopBreakpoint = window.matchMedia("(min-width: 769px)");
+    function closeOnDesktop(event: MediaQueryListEvent) {
+      if (event.matches) setMobileFiltersOpen(false);
+    }
+
+    desktopBreakpoint.addEventListener("change", closeOnDesktop);
+    return () => desktopBreakpoint.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
+    const panel = filterPanelRef.current;
+    if (!mobileFiltersOpen || !panel || !("IntersectionObserver" in window)) {
+      return;
+    }
+
+    let panelWasVisible = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        panelWasVisible = true;
+      } else if (panelWasVisible) {
+        setMobileFiltersOpen(false);
+        if (panel.contains(document.activeElement)) {
+          filterToggleRef.current?.focus({ preventScroll: true });
+        }
+      }
+    });
+
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, [mobileFiltersOpen]);
+
+  function closeMobileFilters() {
+    setMobileFiltersOpen(false);
+    filterToggleRef.current?.focus({ preventScroll: true });
+  }
+
+  function closeAfterFilterChange() {
+    if (window.matchMedia("(max-width: 768px)").matches) {
+      closeMobileFilters();
+    }
+  }
 
   const visibleProducts = filterProducts(products, filters);
 
@@ -65,6 +111,7 @@ export function ProductListing({
 
     setFilters(nextFilters);
     updateFilterUrl(nextFilters);
+    closeAfterFilterChange();
   }
 
   function handleMaxPriceChange(maxPrice: number) {
@@ -75,14 +122,63 @@ export function ProductListing({
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)]">
-      <ProductFilters
-        maxPrice={filters.maxPrice}
-        selectedCategories={filters.categories}
-        onCategoryChange={handleCategoryChange}
-        onMaxPriceChange={handleMaxPriceChange}
-      />
-      <ProductGrid products={visibleProducts} />
+    <div className="product-listing">
+      <div className="product-listing-heading">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight min-[769px]:text-3xl">
+            Shop products
+          </h1>
+          <p className="mt-2 hidden text-gray-600 min-[769px]:block">
+            Everyday essentials for work, home, and life.
+          </p>
+        </div>
+        <button
+          ref={filterToggleRef}
+          type="button"
+          aria-expanded={mobileFiltersOpen}
+          aria-controls="product-filters-panel"
+          onClick={() => setMobileFiltersOpen((open) => !open)}
+          className="product-filter-toggle inline-flex shrink-0 items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        >
+          <svg
+            aria-hidden="true"
+            className="size-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+            <circle cx="8" cy="6" r="2" fill="white" />
+            <circle cx="16" cy="12" r="2" fill="white" />
+            <circle cx="10" cy="18" r="2" fill="white" />
+          </svg>
+          Filters
+        </button>
+      </div>
+
+      <div
+        id="product-filters-panel"
+        ref={filterPanelRef}
+        className="product-filter-column product-filter-disclosure"
+        data-open={mobileFiltersOpen}
+      >
+        <div className="product-filter-disclosure-inner">
+          <ProductFilters
+            maxPrice={filters.maxPrice}
+            selectedCategories={filters.categories}
+            onCategoryChange={handleCategoryChange}
+            onMaxPriceChange={handleMaxPriceChange}
+            onClose={closeMobileFilters}
+            onPriceChangeComplete={closeAfterFilterChange}
+          />
+        </div>
+      </div>
+
+      <div className="product-results">
+        <ProductGrid products={visibleProducts} />
+      </div>
     </div>
   );
 }
