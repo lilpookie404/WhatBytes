@@ -8,8 +8,8 @@ export function ProductGrid({ products }: { products: Product[] }) {
         role="status"
         className="rounded-lg border border-slate-200 bg-white p-8 text-center text-slate-600"
       >
-        No products match these filters. Try choosing more categories or
-        increasing the price limit.
+        No products match your search and filters. Try another search or adjust
+        the filters.
       </p>
     );
   }

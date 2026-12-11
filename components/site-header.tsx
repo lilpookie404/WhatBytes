@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteSearch } from "@/components/site-search";
 
 export function SiteHeader() {
   return (
@@ -11,22 +12,7 @@ export function SiteHeader() {
           Whatbytes
         </Link>
 
-        <div className="order-3 flex w-full items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-500 lg:order-2 lg:max-w-xl lg:flex-1">
-          <svg
-            aria-hidden="true"
-            className="size-5 shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <circle cx="10.8" cy="10.8" r="6.3" />
-            <path d="m16 16 4.2 4.2" />
-          </svg>
-          <span>Search products</span>
-        </div>
+        <SiteSearch />
 
         <div className="order-2 ml-auto flex shrink-0 items-center gap-4 text-sm font-medium text-slate-700 lg:order-3">
           <div className="flex items-center gap-2">

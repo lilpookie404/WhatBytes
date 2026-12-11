@@ -1,10 +1,8 @@
 import type { Product } from "@/lib/products";
-
-const categories: Product["category"][] = ["Electronics", "Clothing", "Home"];
+import { DEFAULT_MAX_PRICE, PRODUCT_CATEGORIES } from "@/lib/product-filters";
 
 type ProductFiltersProps = {
   maxPrice: number;
-  maxPriceLimit: number;
   selectedCategories: Product["category"][];
   onCategoryChange: (
     category: Product["category"],
@@ -15,7 +13,6 @@ type ProductFiltersProps = {
 
 export function ProductFilters({
   maxPrice,
-  maxPriceLimit,
   selectedCategories,
   onCategoryChange,
   onMaxPriceChange,
@@ -37,7 +34,7 @@ export function ProductFilters({
           Category
         </legend>
         <div className="mt-2 space-y-3">
-          {categories.map((category) => (
+          {PRODUCT_CATEGORIES.map((category) => (
             <label
               key={category}
               className="flex items-center gap-3 text-sm text-slate-700"
@@ -67,7 +64,7 @@ export function ProductFilters({
           id="price-range"
           type="range"
           min="0"
-          max={maxPriceLimit}
+          max={DEFAULT_MAX_PRICE}
           value={maxPrice}
           aria-valuetext={`Up to $${maxPrice}`}
           onChange={(event) => onMaxPriceChange(Number(event.currentTarget.value))}
