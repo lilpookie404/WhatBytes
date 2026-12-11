@@ -1,12 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useCart } from "@/components/cart-provider";
 
 export function CartIndicator() {
   const { itemCount } = useCart();
 
   return (
-    <div className="flex items-center gap-2">
+    <Link
+      href="/cart"
+      aria-label={`Cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`}
+      className="flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+    >
       <span className="relative" aria-hidden="true">
         <svg
           className="size-6"
@@ -29,6 +34,6 @@ export function CartIndicator() {
       <span className="sr-only">
         Cart, {itemCount} {itemCount === 1 ? "item" : "items"}
       </span>
-    </div>
+    </Link>
   );
 }
