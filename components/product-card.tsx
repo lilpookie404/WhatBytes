@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AddToCartButton } from "@/components/add-to-cart-button";
 import type { Product } from "@/lib/products";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -15,12 +16,7 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
       <h2 className="font-medium">{product.name}</h2>
       <p>${product.price}</p>
-      <button
-        type="button"
-        className="rounded-md bg-blue-700 px-4 py-2 text-white hover:bg-blue-800"
-      >
-        Add to Cart
-      </button>
+      <AddToCartButton productId={product.id} productName={product.name} />
     </article>
   );
 }
