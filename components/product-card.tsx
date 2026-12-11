@@ -3,7 +3,13 @@ import Link from "next/link";
 import { AddToCartButton } from "@/components/add-to-cart-button";
 import type { Product } from "@/lib/products";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({
+  product,
+  eagerImage = false,
+}: {
+  product: Product;
+  eagerImage?: boolean;
+}) {
   return (
     <article className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4">
       <Link
@@ -16,6 +22,8 @@ export function ProductCard({ product }: { product: Product }) {
           alt={product.name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          loading={eagerImage ? "eager" : "lazy"}
+          fetchPriority={eagerImage ? "high" : "auto"}
           className="object-contain"
         />
       </Link>
