@@ -1,3 +1,4 @@
+import { ProductFilters } from "@/components/product-filters";
 import { ProductGrid } from "@/components/product-grid";
 
 export default function Home() {
@@ -7,7 +8,10 @@ export default function Home() {
         <h1 className="text-3xl font-semibold tracking-tight">Shop products</h1>
         <p className="mt-2 text-gray-600">Everyday essentials for work, home, and life.</p>
       </div>
-      <ProductGrid />
+      <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)]">
+        <ProductFilters />
+        <ProductGrid />
+      </div>
     </main>
   );
 }
