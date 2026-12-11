@@ -1,7 +1,19 @@
-import { products } from "@/lib/products";
 import { ProductCard } from "@/components/product-card";
+import type { Product } from "@/lib/products";
 
-export function ProductGrid() {
+export function ProductGrid({ products }: { products: Product[] }) {
+  if (products.length === 0) {
+    return (
+      <p
+        role="status"
+        className="rounded-lg border border-slate-200 bg-white p-8 text-center text-slate-600"
+      >
+        No products match these filters. Try choosing more categories or
+        increasing the price limit.
+      </p>
+    );
+  }
+
   return (
     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {products.map((product) => (

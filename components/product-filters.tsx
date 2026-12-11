@@ -1,6 +1,25 @@
-const categories = ["Electronics", "Clothing", "Home"];
+import type { Product } from "@/lib/products";
 
-export function ProductFilters() {
+const categories: Product["category"][] = ["Electronics", "Clothing", "Home"];
+
+type ProductFiltersProps = {
+  maxPrice: number;
+  maxPriceLimit: number;
+  selectedCategories: Product["category"][];
+  onCategoryChange: (
+    category: Product["category"],
+    isSelected: boolean,
+  ) => void;
+  onMaxPriceChange: (price: number) => void;
+};
+
+export function ProductFilters({
+  maxPrice,
+  maxPriceLimit,
+  selectedCategories,
+  onCategoryChange,
+  onMaxPriceChange,
+}: ProductFiltersProps) {
   return (
     <aside
       aria-labelledby="product-filters-heading"
@@ -25,8 +44,11 @@ export function ProductFilters() {
             >
               <input
                 type="checkbox"
-                disabled
-                className="size-4 accent-blue-700 disabled:cursor-default disabled:opacity-100"
+                checked={selectedCategories.includes(category)}
+                onChange={(event) =>
+                  onCategoryChange(category, event.currentTarget.checked)
+                }
+                className="size-4 accent-blue-700"
               />
               {category}
             </label>
@@ -45,14 +67,15 @@ export function ProductFilters() {
           id="price-range"
           type="range"
           min="0"
-          max="699"
-          value="699"
-          disabled
-          className="mt-4 w-full accent-blue-700 disabled:cursor-default disabled:opacity-100"
+          max={maxPriceLimit}
+          value={maxPrice}
+          aria-valuetext={`Up to $${maxPrice}`}
+          onChange={(event) => onMaxPriceChange(Number(event.currentTarget.value))}
+          className="mt-4 w-full accent-blue-700"
         />
         <div className="mt-1 flex justify-between text-xs text-slate-500">
           <span>$0</span>
-          <span>$699</span>
+          <span aria-live="polite">Up to ${maxPrice}</span>
         </div>
       </fieldset>
     </aside>
