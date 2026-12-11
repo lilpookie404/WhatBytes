@@ -71,7 +71,7 @@ export function SiteSearch() {
         value={query}
         onChange={(event) => setQuery(event.currentTarget.value)}
         placeholder="Search products"
-        className="min-w-0 flex-1 bg-transparent text-sm text-slate-700 placeholder:text-slate-500 focus:outline-none"
+        className="min-w-0 flex-1 bg-transparent text-sm text-slate-700 placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
       />
     </form>
   );
