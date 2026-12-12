@@ -2,6 +2,7 @@ import type { Product } from "@/lib/products";
 import { DEFAULT_MAX_PRICE, PRODUCT_CATEGORIES } from "@/lib/product-filters";
 
 type ProductFiltersProps = {
+  disabled: boolean;
   maxPrice: number;
   selectedCategories: Product["category"][];
   onCategoryChange: (
@@ -14,6 +15,7 @@ type ProductFiltersProps = {
 };
 
 export function ProductFilters({
+  disabled,
   maxPrice,
   selectedCategories,
   onCategoryChange,
@@ -35,14 +37,15 @@ export function ProductFilters({
         </h2>
         <button
           type="button"
+          disabled={disabled}
           onClick={onClose}
-          className="mobile-filter-close rounded-md px-2 py-1 text-sm font-medium text-blue-800 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          className="mobile-filter-close rounded-md px-2 py-1 text-sm font-medium text-blue-800 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-wait disabled:opacity-50"
         >
           Done
         </button>
       </div>
 
-      <fieldset className="mt-5">
+      <fieldset className="mt-5" disabled={disabled}>
         <legend className="text-sm font-semibold text-slate-800">
           Category
         </legend>
@@ -66,7 +69,7 @@ export function ProductFilters({
         </div>
       </fieldset>
 
-      <fieldset className="mt-6 border-t border-slate-100 pt-5">
+      <fieldset className="mt-6 border-t border-slate-100 pt-5" disabled={disabled}>
         <legend className="text-sm font-semibold text-slate-800">
           Price range
         </legend>

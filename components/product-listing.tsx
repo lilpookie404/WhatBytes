@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useCart } from "@/components/cart-provider";
 import { ProductFilters } from "@/components/product-filters";
 import { ProductGrid } from "@/components/product-grid";
 import { products, type Product } from "@/lib/products";
@@ -38,6 +39,7 @@ export function ProductListing({
 }: {
   initialFilters: ProductFilterState;
 }) {
+  const { isHydrated } = useCart();
   const [filters, setFilters] = useState(initialFilters);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const filterToggleRef = useRef<HTMLButtonElement>(null);
@@ -137,8 +139,9 @@ export function ProductListing({
           type="button"
           aria-expanded={mobileFiltersOpen}
           aria-controls="product-filters-panel"
+          disabled={!isHydrated}
           onClick={() => setMobileFiltersOpen((open) => !open)}
-          className="product-filter-toggle inline-flex shrink-0 items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          className="product-filter-toggle inline-flex shrink-0 items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-wait disabled:opacity-50"
         >
           <svg
             aria-hidden="true"
@@ -163,9 +166,11 @@ export function ProductListing({
         ref={filterPanelRef}
         className="product-filter-column product-filter-disclosure"
         data-open={mobileFiltersOpen}
+        aria-busy={!isHydrated}
       >
         <div className="product-filter-disclosure-inner">
           <ProductFilters
+            disabled={!isHydrated}
             maxPrice={filters.maxPrice}
             selectedCategories={filters.categories}
             onCategoryChange={handleCategoryChange}
