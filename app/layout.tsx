@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Whatbytes | Everyday essentials",
+  title: "WhatBytes | Everyday essentials",
   description: "Shop considered essentials for work, home, and everyday life.",
 };
 

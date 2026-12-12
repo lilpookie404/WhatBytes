@@ -10,7 +10,7 @@ export function SiteHeader() {
           href="/"
           className="order-1 shrink-0 text-xl font-bold tracking-tight text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
         >
-          Whatbytes
+          WhatBytes
         </Link>
 
         <SiteSearch />

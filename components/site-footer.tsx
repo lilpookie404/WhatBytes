@@ -85,7 +85,7 @@ export function SiteFooter() {
         </section>
 
         <p className="border-t border-white/15 pt-5 text-sm text-blue-100 sm:col-span-3">
-          © Whatbytes. All rights reserved.
+          © WhatBytes. All rights reserved.
         </p>
       </div>
     </footer>
