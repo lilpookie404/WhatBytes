@@ -11,7 +11,7 @@ export function ProductCard({
   eagerImage?: boolean;
 }) {
   return (
-    <article className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4">
+    <article className="flex h-full flex-col gap-3 rounded-lg border border-gray-200 bg-white p-3 sm:p-4">
       <Link
         href={`/product/${product.id}`}
         aria-label={`View ${product.name} details`}
@@ -21,7 +21,7 @@ export function ProductCard({
           src={product.image}
           alt={product.name}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes="(max-width: 1024px) 50vw, 33vw"
           loading={eagerImage ? "eager" : "lazy"}
           fetchPriority={eagerImage ? "high" : "auto"}
           className="object-contain"
@@ -36,7 +36,13 @@ export function ProductCard({
         </Link>
       </h2>
       <p>${product.price}</p>
-      <AddToCartButton productId={product.id} productName={product.name} />
+      <AddToCartButton
+        productId={product.id}
+        productName={product.name}
+        className="mt-auto w-full"
+        buttonClassName="max-[359px]:whitespace-nowrap max-[359px]:px-2 max-[359px]:text-sm"
+        showQuantityControls
+      />
     </article>
   );
 }

@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
+import { QuantityStepper } from "@/components/quantity-stepper";
 import { products } from "@/lib/products";
 
 function formatPrice(price: number) {
@@ -23,20 +23,21 @@ function CartLineItem({
 }) {
   const product = products.find((item) => item.id === productId);
   const { removeItem, setQuantity } = useCart();
-  const [quantityInput, setQuantityInput] = useState(String(quantity));
-  const parsedQuantity = Number(quantityInput);
-  const validQuantity =
-    /^\d+$/.test(quantityInput) &&
-    Number.isSafeInteger(parsedQuantity) &&
-    parsedQuantity > 0;
 
   if (!product) return null;
 
-  function saveQuantity() {
-    if (validQuantity) {
-      setQuantity(productId, parsedQuantity);
-    } else {
-      setQuantityInput(String(quantity));
+  function decreaseQuantity() {
+    if (quantity === 1) {
+      removeItem(productId);
+      return;
+    }
+
+    setQuantity(productId, quantity - 1);
+  }
+
+  function increaseQuantity() {
+    if (quantity < Number.MAX_SAFE_INTEGER) {
+      setQuantity(productId, quantity + 1);
     }
   }
 
@@ -69,42 +70,28 @@ function CartLineItem({
           {formatPrice(product.price)} each
         </p>
       </div>
-      <div className="flex flex-wrap items-end justify-between gap-4 sm:flex-col sm:items-end">
-        <div>
-          <label className="text-sm font-medium text-slate-700">
-            Quantity
-            <input
-              type="number"
-              min="1"
-              step="1"
-              inputMode="numeric"
-              value={quantityInput}
-              onChange={(event) => setQuantityInput(event.currentTarget.value)}
-              onBlur={saveQuantity}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") event.currentTarget.blur();
-              }}
-              aria-label={`Quantity for ${product.name}`}
-              aria-invalid={!validQuantity}
-              aria-describedby={
-                !validQuantity ? `quantity-error-${product.id}` : undefined
+      <div className="flex flex-wrap items-center justify-between gap-4 sm:flex-col sm:items-end">
+        <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:flex-col sm:items-end">
+          <div>
+            <p className="mb-1 text-sm font-medium text-slate-700">Quantity</p>
+            <QuantityStepper
+              productName={product.name}
+              quantity={quantity}
+              onDecrease={decreaseQuantity}
+              onIncrease={increaseQuantity}
+              editable
+              onQuantityChange={(nextQuantity) =>
+                setQuantity(productId, nextQuantity)
               }
-              className="ml-2 w-20 rounded-md border border-slate-300 px-2 py-1.5 text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
             />
-          </label>
-          {!validQuantity && (
-            <p
-              id={`quantity-error-${product.id}`}
-              role="alert"
-              className="mt-1 text-xs text-red-700"
-            >
-              Enter a whole number of at least 1.
-            </p>
-          )}
+          </div>
+          <p className="text-right font-semibold text-slate-900">
+            <span className="block text-xs font-medium text-slate-500">
+              Line total
+            </span>
+            {formatPrice(product.price * quantity)}
+          </p>
         </div>
-        <p className="font-semibold text-slate-900">
-          {formatPrice(product.price * quantity)}
-        </p>
         <button
           type="button"
           onClick={() => removeItem(product.id)}

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AddToCartButton } from "@/components/add-to-cart-button";
+import { useCart } from "@/components/cart-provider";
 
 export function ProductDetailActions({
   productId,
@@ -11,12 +12,20 @@ export function ProductDetailActions({
   productName: string;
 }) {
   const [quantityInput, setQuantityInput] = useState("1");
+  const { items, isHydrated } = useCart();
+  const isInCart = items.some((item) => item.productId === productId);
   const quantity = Number(quantityInput);
   const validQuantity = Number.isSafeInteger(quantity) && quantity > 0;
+  const showQuantityInput = isHydrated && !isInCart;
 
   return (
     <div className="mt-8 flex flex-wrap items-end gap-4">
-      <div>
+      {!isHydrated && (
+        <p role="status" className="w-full text-sm text-slate-500">
+          Loading cart…
+        </p>
+      )}
+      <div className={showQuantityInput ? "" : "hidden"} aria-hidden={!showQuantityInput}>
         <label
           htmlFor="product-quantity"
           className="mb-2 block text-sm font-semibold text-slate-800"
@@ -40,9 +49,11 @@ export function ProductDetailActions({
         productId={productId}
         productName={productName}
         quantity={validQuantity ? quantity : 1}
-        disabled={!validQuantity}
+        disabled={!isHydrated || !validQuantity}
+        showQuantityControls
+        className={isInCart ? "w-fit" : ""}
       />
-      {!validQuantity && (
+      {showQuantityInput && !validQuantity && (
         <p id="quantity-error" role="alert" className="w-full text-sm text-red-700">
           Enter a whole number of at least 1.
         </p>

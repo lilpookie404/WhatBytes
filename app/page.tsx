@@ -1,6 +1,9 @@
 import { Suspense } from "react";
 import { ProductListing } from "@/components/product-listing";
-import { parseProductFilters } from "@/lib/product-filters";
+import {
+  parseProductFilters,
+  serializeProductFilters,
+} from "@/lib/product-filters";
 
 async function SearchableProductListing({
   searchParams,
@@ -9,7 +12,12 @@ async function SearchableProductListing({
 }) {
   const initialFilters = parseProductFilters(await searchParams);
 
-  return <ProductListing initialFilters={initialFilters} />;
+  return (
+    <ProductListing
+      key={serializeProductFilters(initialFilters)}
+      initialFilters={initialFilters}
+    />
+  );
 }
 
 export default function Home({ searchParams }: PageProps<"/">) {

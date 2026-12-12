@@ -22,8 +22,9 @@ async function ProductContent({
           src={product.image}
           alt={product.name}
           fill
-          priority
-          sizes="(max-width: 1024px) 100vw, 50vw"
+          preload
+          fetchPriority="high"
+          sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc(100vw - 3rem), 50vw"
           className="object-contain p-4"
         />
       </div>

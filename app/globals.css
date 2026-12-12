@@ -17,6 +17,38 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.cart-add-toast {
+  transform: translateX(-50%);
+  animation: cart-add-toast 1.9s ease both;
+}
+
+.cart-add-toast [role="status"] {
+  display: flex;
+  min-height: auto;
+  flex-direction: row;
+  gap: 0.5rem;
+  padding: 0;
+  background: transparent;
+}
+
+@keyframes cart-add-toast {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0.5rem) scale(0.96);
+  }
+
+  12%,
+  78% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -0.3rem) scale(0.98);
+  }
+}
+
 .product-listing {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -114,5 +146,9 @@ body {
   .product-filter-disclosure,
   .product-filter-disclosure[data-open="true"] {
     transition: none;
+  }
+
+  .cart-add-toast {
+    animation: none;
   }
 }

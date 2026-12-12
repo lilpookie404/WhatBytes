@@ -1,6 +1,6 @@
 # Whatbytes Storefront
 
-**Live demo:** Pending Vercel deployment
+**Live demo:** [what-bytes-beryl-one.vercel.app](https://what-bytes-beryl-one.vercel.app/)
 
 A responsive storefront assignment built with Next.js. The design follows the supplied product-listing reference, with category and price filters, product details, and a cart saved in the browser.
 

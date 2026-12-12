@@ -25,6 +25,7 @@ type CartContextValue = {
   items: CartLine[];
   itemCount: number;
   subtotal: number;
+  isHydrated: boolean;
   addItem: (productId: string, quantity?: number) => void;
   setQuantity: (productId: string, quantity: number) => void;
   removeItem: (productId: string) => void;
@@ -74,6 +75,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     items,
     itemCount: getCartItemCount(items),
     subtotal: getCartSubtotal(items, products),
+    isHydrated: hydrated,
     addItem(productId, quantity = 1) {
       if (!productIds.includes(productId)) return;
       setItems((current) => addCartItem(current, productId, quantity));
