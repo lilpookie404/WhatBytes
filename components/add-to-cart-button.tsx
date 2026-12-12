@@ -105,7 +105,7 @@ export function AddToCartButton({
         aria-label={`Add ${productName} to cart`}
         onClick={handleAdd}
         disabled={disabled || !isHydrated}
-        className={`rounded-md bg-blue-700 px-4 py-2 text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:opacity-50 ${buttonClassName}`}
+        className={`${className} rounded-md bg-blue-700 px-4 py-2 text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:opacity-50 ${buttonClassName}`}
       >
         Add to Cart
       </button>
